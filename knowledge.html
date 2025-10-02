@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Knowledge Base - Smart Helpdesk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Knowledge Base</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="raise.html">Raise Ticket</a>
+<a href="chat.html">Chatbot</a>
+<a href="knowledge.html">Knowledge Base</a>
+</nav>
+</header>
+
+<main>
+<h2>Articles</h2>
+<ul id="kb-list"><li>Loading...</li></ul>
+</main>
+
+<script>
+fetch("http://127.0.0.1:5000/knowledge")
+.then(res => res.json())
+.then(data => {
+let list = "";
+data.forEach(a => list += `<li><b>${a.title}</b>: ${a.content}</li>`);
+document.getElementById("kb-list").innerHTML = list || "<li>No articles.</li>";
+})
+.catch(() => document.getElementById("kb-list").innerHTML = "<li>Error loading knowledge base.</li>");
+</script>
+</body>
+</html>

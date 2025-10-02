@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Helpdesk Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <!-- Socket.io -->
+  <script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header>
+    <h1>Smart Helpdesk</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="raise.html">Raise Ticket</a>
+      <a href="chat.html">Chatbot</a>
+      <a href="knowledge.html">Knowledge Base</a>
+    </nav>
+  </header>
+
+  <!-- ===== Notification ===== -->
+  <div id="notification" style="display:none;" class="notification"></div>
+
+  <!-- ===== Dashboard Content ===== -->
+  <h1>🎫 Ticket Dashboard</h1>
+  <div class="actions">
+    <button id="downloadAllBtn">📥 Download All Tickets</button>
+    <button id="deleteAllBtn">🗑 Delete All Tickets</button>
+  </div>
+
+  <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Emp ID</th>
+        <th>Email</th>
+        <th>Category</th>
+        <th>Subcategory</th>
+        <th>Description</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="ticketTable">
+      <tr><td colspan="11">Loading tickets...</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Load external JS -->
+  <script src="dashboard.js"></script>
+</body>
+</html>

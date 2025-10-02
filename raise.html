@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Raise Ticket - Smart Helpdesk</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Floating background shapes -->
+  <div class="floating-shape shape1"></div>
+  <div class="floating-shape shape2"></div>
+  <div class="floating-shape shape3"></div>
+  <div class="floating-shape shape4"></div>
+
+  <header>
+    <h1>Raise a Ticket</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="raise.html">Raise Ticket</a>
+      <a href="chat.html">Chatbot</a>
+      <a href="knowledge.html">Knowledge Base</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="ticketForm">
+      <label>Name:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-user"></i>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+
+      <label>Employee ID:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-id-badge"></i>
+        <input type="text" id="empid" placeholder="e.g. EMP1234" required>
+      </div>
+
+      <label>Contact Email:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-envelope"></i>
+        <input type="email" id="email" placeholder="yourname@pgcil.in" required>
+      </div>
+
+      <label>Category:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-list"></i>
+        <select id="category" required>
+          <option value="">-- Select Category --</option>
+          <option value="Network">Network</option>
+          <option value="Software">Software</option>
+          <option value="Hardware">Hardware</option>
+          <option value="Email">Email</option>
+          <option value="Access">Access Management</option>
+        </select>
+      </div>
+
+      <label>Sub-category:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-list-check"></i>
+        <select id="subcategory" required>
+          <option value="">-- Select Sub-category --</option>
+        </select>
+      </div>
+
+      <label>Description:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-pencil-alt"></i>
+        <textarea id="desc" placeholder="Enter detailed issue description" required></textarea>
+      </div>
+
+      <label>Attachment:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-paperclip"></i>
+        <input type="file" id="attachment">
+      </div>
+
+      <label>Location:</label>
+      <div class="input-wrapper">
+        <i class="fa fa-map-marker-alt"></i>
+        <input type="text" id="location" placeholder="e.g. Noida Office, IT Dept." required>
+      </div>
+
+      <button type="submit">Submit Ticket</button>
+    </form>
+  </main>
+
+  <script>
+    // Sub-category options
+    const subCategories = {
+      "Network": ["VPN Access", "LAN Issue", "WiFi Issue", "Firewall"],
+      "Software": ["MS Office", "SAP", "Custom App", "Other Software"],
+      "Hardware": ["Desktop", "Laptop", "Printer", "Scanner"],
+      "Email": ["Outlook Access", "Mail Delivery Issue", "Mailbox Full"],
+      "Access": ["Password Reset", "Account Unlock", "New Access Request"]
+    };
+
+    // Populate subcategories dynamically
+    document.getElementById("category").addEventListener("change", function() {
+      let subs = subCategories[this.value] || [];
+      let subSelect = document.getElementById("subcategory");
+      subSelect.innerHTML = `<option value="">-- Select Sub-category --</option>`;
+      subs.forEach(s => {
+        subSelect.innerHTML += `<option value="${s}">${s}</option>`;
+      });
+    });
+
+    document.getElementById("ticketForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      // Generate ticket ID
+      const ticketId = "TKT" + new Date().toISOString().replace(/[-:.TZ]/g, "").slice(0, 12);
+
+      fetch("http://127.0.0.1:5000/tickets", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          name: document.getElementById("name").value,
+          empid: document.getElementById("empid").value,
+          email: document.getElementById("email").value,
+          category: document.getElementById("category").value,
+          subcategory: document.getElementById("subcategory").value,
+          description: document.getElementById("desc").value,
+          location: document.getElementById("location").value,
+          ticketId: ticketId
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(`✅ Ticket Created Successfully!\nTicket ID: ${ticketId}\nConfirmation sent to ${document.getElementById("email").value}`);
+        window.location.href = "dashboard.html";
+      })
+      .catch(() => alert("❌ Error creating ticket"));
+    });
+  </script>
+
+</body>
+</html>
+

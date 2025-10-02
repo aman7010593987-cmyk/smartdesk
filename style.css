@@ -1,0 +1,473 @@
+
+/* ===== MODERN SMART HELPDESK CSS ===== */
+
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap');
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #FDE68A, #FBCFE8, #C7D2FE);
+  color: #374151;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Navbar ===== */
+header {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  margin: 15px;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #4B5563;
+}
+
+nav a {
+  color: #374151;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #6366F1;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  background: linear-gradient(135deg, #C7D2FE, #FBCFE8);
+  color: #1f2937;
+  padding: 100px 20px;
+  border-radius: 25px;
+  text-align: center;
+  margin: 50px auto;
+  max-width: 900px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  color: #374151;
+}
+
+.hero .btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #F472B6, #6366F1);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 32px rgba(99, 102, 241, 0.35);
+  transition: all 0.3s ease;
+}
+
+.hero .btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 40px rgba(244, 114, 182, 0.45);
+}
+
+/* Floating shapes for hero */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.hero::before {
+  width: 180px;
+  height: 180px;
+  top: -50px;
+  left: -60px;
+  background: #F472B6;
+  animation: float 18s infinite alternate;
+}
+
+.hero::after {
+  width: 140px;
+  height: 140px;
+  bottom: -60px;
+  right: -50px;
+  background: #6366F1;
+  animation: float 20s infinite alternate-reverse;
+}
+
+/* ===== Raise Ticket Form ===== */
+form#ticketForm {
+  background: linear-gradient(145deg, #ffffffcc, #f0f4ffcc);
+  padding: 40px 35px;
+  border-radius: 25px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  max-width: 700px;
+  margin: 50px auto;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index: 1;
+}
+
+form#ticketForm:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.2);
+}
+
+form#ticketForm::before,
+form#ticketForm::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+form#ticketForm::before {
+  width: 150px;
+  height: 150px;
+  top: -50px;
+  right: -50px;
+  background: #F472B6;
+}
+
+form#ticketForm::after {
+  width: 120px;
+  height: 120px;
+  bottom: -40px;
+  left: -40px;
+  background: #6366F1;
+}
+
+form#ticketForm label {
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: block;
+  color: #1f2937;
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+  width: 100%;
+  padding: 12px 15px 12px 40px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus,
+.input-wrapper textarea:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.3);
+  transform: scale(1.02);
+}
+
+form#ticketForm button {
+  background: linear-gradient(135deg, #F472B6, #6366F1);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(99, 102, 241, 0.3);
+  transition: all 0.3s ease;
+}
+
+form#ticketForm button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 35px rgba(244, 114, 182, 0.4);
+}
+
+form#ticketForm textarea {
+  min-height: 100px;
+}
+
+/* ===== Dashboard ===== */
+.dashboard {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.dashboard-header {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #374151;
+  font-family: 'Playfair Display', serif;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #FBCFE8, #C7D2FE);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  text-align: center;
+  color: #1f2937;
+  font-weight: 600;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:nth-child(2) { background: linear-gradient(135deg, #A7F3D0, #6EE7B7); }
+.stat-card:nth-child(3) { background: linear-gradient(135deg, #FDE68A, #FCA5A5); }
+.stat-card:nth-child(4) { background: linear-gradient(135deg, #93C5FD, #818CF8); }
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.stat-card h3 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+.dashboard-table {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  overflow-x: auto;
+}
+
+.dashboard-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+  padding: 14px 20px;
+  border-radius: 12px;
+  text-align: left;
+  background: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  font-size: 0.95rem;
+}
+
+.dashboard-table th {
+  background: linear-gradient(135deg, #6366F1, #A5B4FC);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dashboard-table tr:hover td {
+  background: #EEF2FF;
+  transition: 0.2s;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Ticket Status Colors */
+.status-new { background: #DBEAFE; color: #1D4ED8; }
+.status-inprogress { background: #FEF3C7; color: #B45309; }
+.status-resolved { background: #DCFCE7; color: #15803D; }
+.status-closed { background: #E5E7EB; color: #374151; }
+
+/* Progress Bar Styling */
+progress {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100px;
+}
+
+progress::-webkit-progress-bar {
+  background-color: #E5E7EB;
+}
+
+progress::-webkit-progress-value {
+  background-color: #6366F1;
+  transition: width 0.5s ease;
+}
+
+progress::-moz-progress-bar {
+  background-color: #6366F1;
+  transition: width 0.5s ease;
+}
+
+/* ===== Chatbot ===== */
+#chat-box {
+  height: 400px;
+  overflow-y: auto;
+  padding: 15px;
+  border-radius: 20px;
+  background: rgba(243,244,246,0.9);
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  margin: 10px 0;
+  max-width: 75%;
+  padding: 12px 18px;
+  border-radius: 20px;
+  clear: both;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.user {
+  background: #6366F1;
+  color: white;
+  float: right;
+  text-align: right;
+}
+
+.bot {
+  background: #F3F4F6;
+  color: #111827;
+  float: left;
+  text-align: left;
+}
+
+.error {
+  background: #FECACA;
+  color: #B91C1C;
+  font-weight: 600;
+  float: left;
+  text-align: left;
+}
+
+#user-input {
+  width: 70%;
+  padding: 12px 15px;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-size: 1rem;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+#user-input:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.3);
+  transform: scale(1.02);
+}
+
+#send-btn {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #F472B6, #6366F1);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(99,102,241,0.3);
+  transition: all 0.3s ease;
+}
+
+#send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(244,114,182,0.4);
+}
+
+.ticket-btn {
+  margin-top: 5px;
+  padding: 8px 15px;
+  background: #34D399;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.ticket-btn:hover { background: #10B981; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-40px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  form#ticketForm { padding: 30px 20px; }
+  .hero { padding: 60px 15px; font-size: 0.95rem; }
+  .hero h2 { font-size: 2rem; }
+  #user-input { width: 65%; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+

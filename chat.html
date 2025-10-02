@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chatbot - Smart Helpdesk</title>
+<style>
+/* ===== CSS FROM CHAT.HTML 2 ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #FDE68A, #FBCFE8, #C7D2FE);
+  color: #374151;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Navbar */
+header {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  margin: 15px;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #4B5563;
+}
+
+nav a {
+  color: #374151;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  position: relative;
+}
+nav a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: #6366F1;
+  transition: 0.3s;
+}
+nav a:hover::after { width: 100%; }
+
+/* Main Chat Container */
+main {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 25px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating shapes */
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 18s linear infinite;
+  z-index: 0;
+}
+.shape1 { width: 180px; height: 180px; background: #F472B6; top: -50px; left: -60px; animation-duration: 18s; }
+.shape2 { width: 140px; height: 140px; background: #6366F1; bottom: -50px; right: -50px; animation-duration: 20s; }
+
+/* Floating animation */
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-40px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* Chat Box */
+#chat-box {
+  height: 400px;
+  overflow-y: auto;
+  padding: 15px;
+  border-radius: 20px;
+  background: rgba(243,244,246,0.9);
+  box-shadow: inset 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+}
+
+/* Messages */
+.message {
+  margin: 10px 0;
+  max-width: 75%;
+  padding: 12px 18px;
+  border-radius: 20px;
+  clear: both;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+}
+
+.user {
+  background: #6366F1;
+  color: white;
+  float: right;
+  text-align: right;
+}
+
+.bot {
+  background: #F3F4F6;
+  color: #111827;
+  float: left;
+  text-align: left;
+}
+
+.error {
+  background: #FECACA;
+  color: #B91C1C;
+  font-weight: 600;
+  float: left;
+  text-align: left;
+}
+
+/* Input and Button */
+#chat-input-area {
+  display: flex;
+  align-items: center;
+}
+
+#user-input {
+  width: 70%;
+  padding: 12px 15px;
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-size: 1rem;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+#user-input:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.3);
+  transform: scale(1.02);
+}
+
+#send-btn {
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #F472B6, #6366F1);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(99,102,241,0.3);
+  transition: all 0.3s ease;
+}
+
+#send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(244,114,182,0.4);
+}
+
+/* Ticket Button */
+.ticket-btn {
+  margin-top: 5px;
+  padding: 8px 15px;
+  background: #34D399;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.ticket-btn:hover { background: #10B981; }
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  main { padding: 20px; }
+  #user-input { width: 65%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Helpdesk Chatbot</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="raise.html">Raise Ticket</a>
+    <a href="chat.html">Chatbot</a>
+    <a href="knowledge.html">Knowledge Base</a>
+  </nav>
+</header>
+
+<main>
+  <div id="chat-box"></div>
+  <input type="text" id="user-input" placeholder="Type your query...">
+  <button id="send-btn">Send</button>
+</main>
+
+<script>
+const sendBtn = document.getElementById("send-btn");
+const userInput = document.getElementById("user-input");
+const chatBox = document.getElementById("chat-box");
+
+const BASE_URL = "http://127.0.0.1:5000";
+
+let ticketData = {};
+let ticketStep = 0;
+
+function addMessage(text, type="bot") {
+    const msg = document.createElement("div");
+    msg.className = "message " + type;
+    msg.textContent = text;
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function isMeaningful(msg) { return msg.trim().length >= 3; }
+function isGreeting(msg) {
+    const greetings = ["hi","hello","hey","good morning","good afternoon","good evening"];
+    return greetings.some(greet => msg.toLowerCase().includes(greet));
+}
+
+async function sendMessage() {
+    const message = userInput.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user");
+    userInput.value = "";
+
+    if (ticketStep > 0) { handleTicketFlow(message); return; }
+
+    if (isGreeting(message)) { addMessage("Hello! How can I help you today?", "bot"); return; }
+
+    if (!isMeaningful(message)) { addMessage("Error: Please enter a clear message.", "error"); return; }
+
+    if (/issue|problem|error|bug/i.test(message)) {
+        const btn = document.createElement("button");
+        btn.className = "ticket-btn";
+        btn.textContent = "Raise Ticket";
+        btn.addEventListener("click", (e) => { e.preventDefault(); startTicketFlow(); });
+        const wrapper = document.createElement("div");
+        wrapper.className = "message bot";
+        wrapper.appendChild(btn);
+        chatBox.appendChild(wrapper);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return;
+    }
+
+    try {
+        const res = await fetch(`${BASE_URL}/chatbot`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message })
+        });
+        const data = await res.json();
+        addMessage(data.reply, "bot");
+    } catch (err) {
+        addMessage("Error connecting to local model server.", "error");
+    }
+}
+
+function startTicketFlow() { ticketStep = 1; ticketData = {}; addMessage("Sure! Let's create a ticket. What is your full name?", "bot"); }
+
+function handleTicketFlow(input) {
+    switch(ticketStep) {
+        case 1: ticketData.name = input; ticketStep=2; addMessage("Enter your Employee ID:", "bot"); break;
+        case 2: ticketData.empid = input; ticketStep=3; addMessage("Category of issue:", "bot"); break;
+        case 3: ticketData.category = input; ticketStep=4; addMessage("Sub-category:", "bot"); break;
+        case 4: ticketData.subcategory = input; ticketStep=5; addMessage("Short description of issue:", "bot"); break;
+        case 5: ticketData.description = input; ticketStep=6; addMessage("Location:", "bot"); break;
+        case 6: ticketData.location = input; submitTicket(); ticketStep=0; break;
+    }
+}
+
+async function submitTicket() {
+    ticketData.status = "Open";
+    ticketData.created_at = new Date().toLocaleString();
+
+    try {
+        const res = await fetch(`${BASE_URL}/tickets`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(ticketData)
+        });
+        const data = await res.json();
+        addMessage(`✅ Ticket #${data.ticket.id} created successfully! Status: ${data.ticket.status}`, "bot");
+    } catch (err) {
+        addMessage("Failed to create ticket.", "error");
+    }
+}
+
+sendBtn.addEventListener("click", sendMessage);
+userInput.addEventListener("keydown", (e) => { if(e.key === "Enter") sendMessage(); });
+</script>
+
+</body>
+</html>
